@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from "react";
 import { StyleSheet, Text, View, TextInput } from "react-native";
 
-export default function App() {
-  const [ageText, setAgeText] = useState("");
+type HrLimits = { lower: number; upper: number };
 
-  const { lower, upper } = useMemo(() => {
+export default function App(): React.JSX.Element {
+  const [ageText, setAgeText] = useState<string>("");
+
+  const { lower, upper } = useMemo<HrLimits>(() => {
     const normalized = ageText.replace(",", ".").trim();
     const age = Number.parseFloat(normalized);
 
